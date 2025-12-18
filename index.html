@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Country → Cities</title>
+</head>
+<body>
+  <select name="country" id="country">
+    <option value="aus">Ukraine</option>
+    <option value="jap">Poland</option>
+    <option value="sar">USA</option>
+  </select>
+
+  <select name="cities" id="cities"></select>
+
+  <p id="result"></p>
+
+  <script>
+    const countrySelect = document.getElementById('country');
+    const citiesSelect = document.getElementById('cities');
+    const result = document.getElementById('result');
+
+    const citiesByCountryValue = {
+      aus: ['Kyiv', 'Lviv', 'Odesa', 'Kharkiv', 'Dnipro'],
+      jap: ['Warsaw', 'Kraków', 'Gdańsk', 'Wrocław', 'Poznań'],
+      sar: ['New York', 'Los Angeles', 'Chicago', 'San Francisco', 'Miami']
+    };
+
+    function fillCities(countryValue) {
+      const cities = citiesByCountryValue[countryValue] || [];
+      citiesSelect.innerHTML = '';
+      for (const city of cities) {
+        const opt = document.createElement('option');
+        opt.value = city;
+        opt.textContent = city;
+        citiesSelect.appendChild(opt);
+      }
+      if (citiesSelect.options.length) citiesSelect.selectedIndex = 0;
+    }
+
+    function updateText() {
+      const countryText = countrySelect.options[countrySelect.selectedIndex]?.textContent ?? '';
+      const cityText = citiesSelect.options[citiesSelect.selectedIndex]?.textContent ?? '';
+      result.textContent = countryText && cityText ? `${countryText}, ${cityText}` : (countryText || cityText);
+    }
+
+    countrySelect.addEventListener('change', () => {
+      fillCities(countrySelect.value);
+      updateText();
+    });
+
+    citiesSelect.addEventListener('change', updateText);
+
+    fillCities(countrySelect.value);
+    updateText();
+  </script>
+</body>
+</html>
